@@ -1,0 +1,6 @@
+# dataset_urls.txt
+# only links requested while this release was assembled that returned a matching page
+
+https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs000209	dbGaP phs000209	dbGaP controlled-access terms following data-access committee approval
+https://www.ncbi.nlm.nih.gov/projects/gap/cgi-bin/study.cgi?study_id=phs001416	dbGaP phs001416	dbGaP controlled-access terms following data-access committee approval
+https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE56045	NCBI GEO GSE56045	NCBI GEO open-access terms

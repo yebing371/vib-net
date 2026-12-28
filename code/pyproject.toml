@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vascuimmune-bionet"
+version = "1.0.0"
+description = "Morphology-gated fundus encoder supervised on a measured monocyte aging program across compartments"
+readme = { file = "../README.md", content-type = "text/markdown" }
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "torch==2.11.0",
+    "numpy==2.4.3",
+    "scipy==1.17.1",
+    "scikit-learn==1.8.0",
+    "pandas==3.0.1",
+    "networkx==3.6.1",
+    "omegaconf==2.3.0",
+    "hydra-core==1.3.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.0.3",
+    "ruff==0.15.13",
+    "mypy==2.1.0",
+    "types-networkx",
+]
+
+[project.scripts]
+vib-stage1 = "vascuimmune_bionet.cli.stage1_self_supervision:main"
+vib-stage2 = "vascuimmune_bionet.cli.stage2_alignment:main"
+vib-evaluate = "vascuimmune_bionet.cli.evaluate:main"
+vib-ablate = "vascuimmune_bionet.cli.ablate:main"
+vib-verify = "vascuimmune_bionet.cli.verify:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+vascuimmune_bionet = ["py.typed"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "PT", "SIM", "TID", "ARG", "PTH", "RET", "PL"]
+ignore = ["PLR0913", "PLR2004", "PLR0912", "PLR0915", "PLR0911", "C901", "ARG002", "BLE001"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["PLR2004", "S101", "ARG001", "PLC0415", "B007", "PT011", "PT018", "E731", "PLR0124", "E402"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src/vascuimmune_bionet"]
+warn_unreachable = true
+disallow_any_unimported = true
+plugins = []
+
+[[tool.mypy.overrides]]
+module = ["networkx.*", "sklearn.*", "scipy.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+filterwarnings = ["error::RuntimeWarning"]
+markers = [
+    "slow: end-to-end loops that take more than a few seconds",
+    "gpu: requires an accelerator",
+]

@@ -1,0 +1,15 @@
+data:
+  annulus_width_px: 12
+  segmentation_sensitivity: 1.35
+  module_coverage_minimum: 0.90
+  arteries_veins_decision_threshold: 0.5
+  image_program_resource: mesa_fifth_examination
+  purified_arm_resource: mesa_purified_monocyte
+  self_supervision_resource: mesa_second_examination
+  second_platform_resource: monocyte_array_platform
+  trunk_pretraining_resource: uk_biobank
+  folds_image_program: 6
+  folds_purified_arm: 4
+  folds_second_platform: 4
+  primary_target: top_tertile
+  residualize_on: [age_years, sex, centre, batch]

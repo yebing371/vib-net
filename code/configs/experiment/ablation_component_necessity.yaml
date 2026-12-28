@@ -1,0 +1,22 @@
+name: ablation_component_necessity
+seeds: [7, 19, 43, 128, 512]
+configuration_budget: 24
+bootstrap_resamples: 1000
+permutation_resamples: 1000
+calibration_bins: 9
+minimum_effect_size_points: 1.0
+folds: 6
+resources: [mesa_fifth_examination]
+ablation_tier: tier1
+ablation_rows:
+  - No cross-compartment alignment head
+  - Scalar target instead of five-module vector
+  - No territory-resolved geometry branch
+  - No perivenular texture branch
+  - Without continued fundus self-supervision
+  - Late concatenation instead of gated fusion
+  - Without reliability weighting
+  - Without age-orthogonality constraint
+tier0_rows:
+  - Random-initialized encoder
+  - Shuffled-label control

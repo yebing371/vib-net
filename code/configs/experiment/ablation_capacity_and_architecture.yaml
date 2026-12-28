@@ -1,0 +1,18 @@
+name: ablation_capacity_and_architecture
+seeds: [7, 19, 43, 128, 512]
+configuration_budget: 24
+bootstrap_resamples: 1000
+permutation_resamples: 1000
+calibration_bins: 9
+minimum_effect_size_points: 1.0
+folds: 6
+resources: [mesa_fifth_examination]
+ablation_tier: tier2
+ablation_rows:
+  - Equal-budget graph-attention fusion
+  - Retina-specialist trunk swap (identical branches)
+  - Plain trunk (no branches, no alignment head)
+joint_rows:
+  - Alignment head and geometry branch removed
+  - Texture branch and continued self-supervision removed
+  - Fusion gating and reliability weighting removed

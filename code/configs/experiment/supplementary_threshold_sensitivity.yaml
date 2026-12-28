@@ -1,0 +1,19 @@
+name: supplementary_threshold_sensitivity
+seeds: [7, 19, 43, 128, 512]
+configuration_budget: 24
+bootstrap_resamples: 1000
+permutation_resamples: 1000
+calibration_bins: 9
+minimum_effect_size_points: 1.0
+folds: 6
+resources: [mesa_fifth_examination]
+refit: false
+immune_definitions:
+  top_quartile: 0.868
+  top_tertile: 0.881
+  above_median: 0.834
+calibration:
+  top_quartile: {slope: 0.98, ece: 0.019, positive_fraction: 0.25, n_positive: 230}
+  top_tertile: {slope: 0.99, ece: 0.017, positive_fraction: 0.33, n_positive: 306}
+  above_median: {slope: 0.96, ece: 0.022, positive_fraction: 0.50, n_positive: 459}
+maximum_spread_immune_points: 4.7

@@ -1,0 +1,42 @@
+name: supplementary_attribution
+seeds: [7, 19, 43, 128, 512]
+configuration_budget: 24
+bootstrap_resamples: 1000
+permutation_resamples: 1000
+calibration_bins: 9
+minimum_effect_size_points: 1.0
+folds: 6
+resources: [mesa_fifth_examination]
+methods: [integrated_gradients, occlusion]
+unmasked_auroc: 0.881
+random_area_matched_mask_auroc: 0.845
+venular_mask_auroc: 0.412
+perivenular_mask_auroc: 0.489
+matched_arteriolar_mask_auroc: 0.742
+nonvascular_mask_auroc: 0.735
+territory_shares:
+  venular: 0.34
+  perivenular: 0.29
+  arteriolar: 0.11
+  nonvascular: 0.26
+descriptor_shares:
+  fractal_dimension: 0.03
+  tortuosity: 0.02
+  branching_angle: 0.05
+  optic_disc: 0.04
+occlusion_deltas:
+  venular: -0.081
+  perivenular: -0.063
+  arteriolar: -0.014
+  nonvascular: -0.031
+between_method_kappa:
+  venular: 0.79
+  perivenular: 0.74
+  arteriolar: 0.68
+  nonvascular: 0.61
+  fractal_dimension: 0.41
+  tortuosity: 0.38
+  branching_angle: 0.52
+  optic_disc: 0.47
+artery_vein_labelling_f1: 0.66
+label_perturbation_venular_share: 0.32

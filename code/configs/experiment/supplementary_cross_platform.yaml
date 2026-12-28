@@ -1,0 +1,15 @@
+name: supplementary_cross_platform
+seeds: [7, 19, 43, 128, 512]
+configuration_budget: 24
+bootstrap_resamples: 1000
+permutation_resamples: 1000
+calibration_bins: 9
+minimum_effect_size_points: 1.0
+folds: 4
+resources: [monocyte_array_platform]
+excluded_participants: every participant contributing to a fitting set
+reported_concordance: 0.812
+reported_concordance_interval: [0.775, 0.849]
+reported_spearman: 0.47
+second_platform_array_count: 1202
+realised_participants: 600
